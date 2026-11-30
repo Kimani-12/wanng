@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarkTrail | Three-minute product walkthrough</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #f3f5f2;
+      color: #17241f;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 20px 56px; }
+    main { width: min(1120px, 100%); margin: 0 auto; }
+    .eyebrow {
+      color: #557064;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    header { margin: 0 0 22px; }
+    h1 { margin: 8px 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; }
+    header p { margin: 0; color: #57665f; line-height: 1.6; }
+    .player {
+      overflow: hidden;
+      border: 1px solid #dce3dd;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 18px 50px #17372b14;
+    }
+    canvas { display: block; width: 100%; height: auto; background: #10251f; }
+    .controls { padding: 14px 18px 18px; }
+    .control-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      background: #174b3a;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary { background: #e9efeb; color: #214638; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #e8ba59; outline-offset: 2px; }
+    #clock { min-width: 100px; color: #56665e; font-size: 13px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { flex: 1; min-width: 160px; accent-color: #1c6a4e; cursor: pointer; }
+    .scene-caption {
+      min-height: 67px;
+      margin: 13px 0 0;
+      padding: 13px 15px;
+      border-left: 3px solid #d6a63f;
+      border-radius: 0 8px 8px 0;
+      background: #f6f8f6;
+      color: #43544b;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .status { margin: 9px 0 0; color: #718078; font-size: 12px; }
+    .below {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .card {
+      padding: 22px;
+      border: 1px solid #dce3dd;
+      border-radius: 14px;
+      background: #fff;
+    }
+    h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: -.02em; }
+    .card p, .card li { color: #53635b; font-size: 14px; line-height: 1.65; }
+    .card ol, .card ul { margin: 0; padding-left: 20px; }
+    .card li + li { margin-top: 7px; }
+    .tip {
+      margin-top: 15px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: #f2f6f3;
+      color: #4a5b52;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    @media (max-width: 760px) {
+      body { padding: 20px 12px 36px; }
+      .below { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">MarkTrail · Expo presentation</div>
+      <h1>A three-minute product walkthrough</h1>
+      <p>Follow one result from submission to student resolution. The on-screen records are fictional demo data.</p>
+    </header>
+
+    <section class="player" aria-label="MarkTrail product demo">
+      <canvas id="screen" width="1280" height="720" role="img" aria-label="MarkTrail product demo animation"></canvas>
+      <div class="controls">
+        <div class="control-row">
+          <button id="play">Play walkthrough</button>
+          <button id="restart" class="secondary">Restart</button>
+          <button id="record" class="secondary">Export 3-minute WebM</button>
+          <span id="clock">00:00 / 03:00</span>
+          <input id="seek" type="range" min="0" max="180" value="0" aria-label="Seek through walkthrough">
+        </div>
+        <p id="caption" class="scene-caption" aria-live="polite"></p>
+        <p id="status" class="status">Silent, captioned demo. Click Play to preview, or Export to record the full walkthrough as a video file.</p>
+      </div>
+    </section>
+
+    <section class="below" aria-label="Presentation notes">
+      <article class="card">
+        <h2>Your five-minute presentation</h2>
+        <ol>
+          <li><strong>0:00–0:35 · Problem:</strong> “When a mark is missing, students and staff can struggle to tell who has the next step, whether a result was reviewed, or what changed.”</li>
+          <li><strong>0:35–0:55 · Solution:</strong> “MarkTrail gives each assessment handoff an owner, a status and a recorded history. I’ll show one missing-mark case from start to finish.”</li>
+          <li><strong>0:55–3:55 · Demo:</strong> Play the walkthrough. Let the captions tell the story; you can narrate along or let it play.</li>
+          <li><strong>3:55–4:35 · Uniqueness and market:</strong> “Unlike a spreadsheet or a simple results page, MarkTrail connects validation, human approvals, student reporting and amendments in one traceable workflow. Its potential users are university students, lecturers, exam offices and registries—especially institutions that need clearer handoffs.”</li>
+          <li><strong>4:35–5:00 · Impact and close:</strong> “The intended impact is fewer blind handoffs, clearer status for students and a more accountable record for staff. This is an MVP for a synthetic-data pilot; official portal integration and institutional approval would be next steps.”</li>
+        </ol>
+        <div class="tip"><strong>Before presenting:</strong> Test the page and video on the laptop you will use. The walkthrough is self-contained and works offline; press F11 for a larger presentation view.</div>
+      </article>
+      <article class="card">
+        <h2>What this demo shows</h2>
+        <ul>
+          <li>Lecturer submission is checked against the course roster; an absent result is marked missing, not silently changed to zero.</li>
+          <li>Department review and exam-office processing are distinct handoffs. Senate approval is shown only when the assessment policy requires it.</li>
+          <li>A student reports a missing published mark; a lecturer's correction becomes a new revision and returns for review before publication.</li>
+          <li>Marks remain in the private application. The optional blockchain layer stores a salted commitment, not student names or marks.</li>
+        </ul>
+        <div class="tip"><strong>Important:</strong> This visual walkthrough uses fictional sample names and illustrative screens. It demonstrates the documented MarkTrail flow, not a live login or real student records. Portal import is recorded manually in this MVP.</div>
+      </article>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const canvas = document.getElementById("screen");
+      const ctx = canvas.getContext("2d");
+      const playButton = document.getElementById("play");
+      const restartButton = document.getElementById("restart");
+      const recordButton = document.getElementById("record");
+      const seek = document.getElementById("seek");
+      const clock = document.getElementById("clock");
+      const caption = document.getElementById("caption");
+      const status = document.getElementById("status");
+      const total = 180;
+      const scenes = [
+        { start: 0, end: 18, title: "Where did the mark go?", label: "THE PROBLEM", voice: "A student checks their results and discovers one assessment is missing. They ask around: was it submitted, is it being reviewed, or has it simply not been published yet? The handoffs are hard to see, and the student has no clear next step.", view: "landing" },
+        { start: 18, end: 39, title: "One clear trail for every result.", label: "MEET MARKTRAIL", voice: "MarkTrail connects the people and decisions behind an academic result. Students, lecturers and academic offices each see the part of the process relevant to their role, with the current status visible instead of buried in messages.", view: "home" },
+        { start: 39, end: 67, title: "Submit once. Check against the roster.", label: "01 · LECTURER SUBMISSION", voice: "The lecturer prepares a marks batch for a course. Before it is submitted, MarkTrail checks registration numbers, duplicate rows, mark ranges and the expected class roster. Here, thirty-nine of forty marks are present. The remaining result is clearly recorded as missing—not guessed or treated as zero.", view: "submit" },
+        { start: 67, end: 89, title: "A reviewer owns the next step.", label: "02 · DEPARTMENT REVIEW", voice: "The batch enters department review. An authorised reviewer checks the submission and records a decision. Its status and handoff are visible, so the lecturer and exam team can tell what is waiting and who is responsible.", view: "review" },
+        { start: 89, end: 111, title: "Follow the institution's release policy.", label: "03 · EXAM OFFICE", voice: "After review, the exam office processes the batch. The next step follows the assessment's release policy. A direct-release assessment can move toward portal import; a Senate-controlled result waits for its required approval. A deferred decision does not appear to students as a published mark.", view: "exam" },
+        { start: 111, end: 132, title: "Publish only after required approvals.", label: "04 · PUBLICATION", voice: "Once every required human approval is complete, the portal operator records the import. In this MVP that handoff is manual; MarkTrail does not claim to update a university portal automatically. The result is now published in MarkTrail and available to the student.", view: "publish" },
+        { start: 132, end: 153, title: "Students can report what is still missing.", label: "05 · STUDENT EXPERIENCE", voice: "The student sees the published results and notices one missing assessment. They submit a structured report from the same workspace. The issue now has an owner and a status, instead of disappearing into an informal conversation.", view: "student" },
+        { start: 153, end: 173, title: "A correction keeps its history.", label: "06 · TRACEABLE RESOLUTION", voice: "The lecturer investigates and enters the confirmed mark with a reason. MarkTrail creates a new revision rather than silently replacing the old record. The amendment goes back through review and publication, and the student sees it only after the required steps are complete.", view: "amend" },
+        { start: 173, end: 180, title: "Clear records. Accountable results.", label: "THE IMPACT", voice: "The aim is simple: fewer blind handoffs, clearer student updates and a reviewable history. Marks stay private; an optional chain records a salted integrity commitment, not student data.", view: "audit" }
+      ];
+      let elapsed = 0;
+      let running = false;
+      let lastTick = 0;
+      let raf = 0;
+      let recorder = null;
+      let chunks = [];
+
+      const roundRect = (x, y, w, h, r, fill, stroke) => {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      };
+      const text = (value, x, y, size, color, weight = 500, font = "Inter, Segoe UI, Arial, sans-serif") => {
+        ctx.fillStyle = color;
+        ctx.font = `${weight} ${size}px ${font}`;
+        ctx.fillText(value, x, y);
+      };
+      const wrap = (value, x, y, maxWidth, lineHeight, size, color, weight = 500) => {
+        ctx.font = `${weight} ${size}px Inter, Segoe UI, Arial, sans-serif`;
+        let line = "";
+        let row = 0;
+        value.split(" ").forEach((word) => {
+          const next = line ? `${line} ${word}` : word;
+          if (ctx.measureText(next).width > maxWidth && line) {
+            text(line, x, y + row++ * lineHeight, size, color, weight);
+            line = word;
+          } else line = next;
+        });
+        if (line) text(line, x, y + row * lineHeight, size, color, weight);
+      };
+      const pill = (value, x, y, bg, fg, w = 112) => {
+        roundRect(x, y, w, 24, 12, bg);
+        text(value, x + 10, y + 16, 11, fg, 700);
+      };
+      const line = (x1, y1, x2, y2, color = "#e8ede9", width = 1) => {
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+      };
+      const dot = (x, y, color, radius = 4) => {
+        ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+      };
+
+      function drawApp(view, progress) {
+        const x = 440, y = 110, w = 775, h = 500;
+        roundRect(x, y, w, h, 13, "#ffffff");
+        roundRect(x, y, w, 43, 13, "#f5f7f5");
+        ctx.fillStyle = "#f5f7f5"; ctx.fillRect(x, y + 27, w, 16);
+        dot(x + 19, y + 21, "#df796d", 5); dot(x + 37, y + 21, "#e4bd5f", 5); dot(x + 55, y + 21, "#73a780", 5);
+        text("marktrail.app / workspace", x + 86, y + 25, 12, "#75827b");
+        line(x, y + 43, x + w, y + 43, "#e6ebe7");
+        ctx.fillStyle = "#123e32"; ctx.fillRect(x, y + 43, 168, h - 43);
+        roundRect(x + 17, y + 60, 29, 29, 8, "#e9c66e");
+        text("M", x + 26, y + 81, 19, "#123e32", 900);
+        text("MarkTrail", x + 54, y + 73, 15, "#ffffff", 800);
+        text("ACADEMIC RECORDS", x + 54, y + 87, 8, "#a9c2b5", 700);
+        const nav = view === "student"
+          ? ["Dashboard", "My marks", "Exam progress", "My reports", "History"]
+          : view === "review" ? ["Dashboard", "Review batches", "Exam evidence", "History"]
+          : ["Dashboard", "Upload & batches", "Exam evidence", "Issues", "History"];
+        nav.forEach((item, i) => {
+          const active = (view === "student" && i === (progress > .55 ? 3 : 1)) ||
+            (view === "review" && i === 1) ||
+            (view !== "student" && view !== "review" && i === (view === "submit" ? 1 : 0));
+          if (active) roundRect(x + 11, y + 108 + i * 37, 146, 30, 7, "#235444");
+          text(item, x + 24, y + 128 + i * 37, 11, active ? "#ffffff" : "#c2d3cb", active ? 700 : 500);
+        });
+        const cx = x + 194, cw = 548;
+        text("Good morning, MarkTrail team", cx, y + 76, 11, "#738078");
+        text(
+          view === "submit" ? "Upload & batches" : view === "review" ? "Review submitted batches" :
+          view === "exam" ? "Exam-office processing" : view === "publish" ? "Ready for publication" :
+          view === "student" ? "My academic record" : view === "amend" ? "Missing-mark report" :
+          view === "audit" ? "History & integrity" : view === "landing" ? "Every record deserves a clear trail." : "Teaching workspace",
+          cx, y + 108, 23, "#183a2e", 800
+        );
+        text("BSc Computer Science · Semester 2 · 2026", cx, y + 130, 11, "#738078");
+
+        if (view === "landing") {
+          roundRect(cx, y + 151, cw, 216, 12, "#123e32");
+          text("ACADEMIC WORKFLOWS, MADE CLEAR", cx + 23, y + 184, 10, "#e3c36f", 800);
+          text("From a missing mark", cx + 23, y + 224, 29, "#ffffff", 800);
+          text("to an accountable resolution.", cx + 23, y + 260, 25, "#ffffff", 800);
+          text("One connected trail for students, lecturers and academic offices.", cx + 23, y + 291, 12, "#cadbd1");
+          pill("See how it works", cx + 23, y + 316, "#e8c46a", "#183a2e", 130);
+          text("SUBMIT     →     REVIEW     →     PUBLISH", cx + 10, y + 411, 13, "#53665c", 800);
+          text("Every step has an owner. Every decision has a history.", cx + 10, y + 435, 12, "#78867e");
+          return;
+        }
+
+        if (view === "home") {
+          const tiles = [["Batches", "12", "3 awaiting review"], ["Open issues", "4", "1 new today"], ["Published", "28", "This semester"]];
+          tiles.forEach((item, i) => {
+            const tx = cx + i * 181;
+            roundRect(tx, y + 153, 166, 87, 10, "#f6f8f6", "#e7ece8");
+            text(item[0], tx + 13, y + 177, 11, "#6b7b72");
+            text(item[1], tx + 13, y + 211, 27, "#174b3a", 800);
+            text(item[2], tx + 63, y + 209, 9, "#79867f");
+          });
+          roundRect(cx, y + 260, cw, 105, 10, "#ffffff", "#e7ece8");
+          text("RECENT ACTIVITY", cx + 14, y + 283, 10, "#63756a", 800);
+          ["CS 204 · Data Structures · Awaiting review", "CS 118 · Discrete Mathematics · Published"].forEach((row, i) => {
+            dot(cx + 20, y + 310 + i * 30, i ? "#2e7859" : "#d59e36", 4);
+            text(row, cx + 33, y + 314 + i * 30, 11, "#304a3d");
+          });
+          pill("View workflow", cx + 5, y + 402, "#e8f1eb", "#20523e", 112);
+          text("Role-based workspace · Current owner and status shown", cx + 130, y + 419, 11, "#64756c");
+          return;
+        }
+
+        if (view === "submit") {
+          roundRect(cx, y + 153, cw, 87, 10, "#f6f8f6", "#e7ece8");
+          text("ASSESSMENT", cx + 14, y + 176, 9, "#77847d", 700);
+          text("CS 204 · Data Structures · CAT 2", cx + 14, y + 198, 13, "#263f33", 700);
+          pill("Roster check passed", cx + 351, y + 168, "#e7f3e9", "#28633c", 151);
+          text("39 of 40 enrolled students included", cx + 14, y + 224, 11, "#53665c");
+          roundRect(cx, y + 253, cw, 116, 10, "#ffffff", "#e7ece8");
+          text("CANDIDATE PREVIEW", cx + 14, y + 277, 10, "#63756a", 800);
+          ["Registration no.", "Assessment", "Status"].forEach((v, i) => text(v, cx + 16 + [0, 192, 400][i], y + 301, 10, "#78867e", 700));
+          line(cx + 10, y + 310, cx + cw - 10, y + 310);
+          [["STU-24017", "CAT 2 · 74 / 100", "Recorded"], ["STU-24018", "CAT 2 · 68 / 100", "Recorded"], ["STU-24019", "CAT 2 · —", "Missing"]].forEach((row, i) => {
+            const yy = y + 332 + i * 25;
+            text(row[0], cx + 16, yy, 11, "#314b3d", 600);
+            text(row[1], cx + 208, yy, 11, "#52635a");
+            pill(row[2], cx + 410, yy - 15, i === 2 ? "#fff2dc" : "#e7f3e9", i === 2 ? "#96621d" : "#28633c", i === 2 ? 80 : 78);
+          });
+          text("Validated before submission · Missing is not treated as zero", cx + 4, y + 414, 11, "#65756c");
+          return;
+        }
+
+        if (view === "review") {
+          roundRect(cx, y + 151, cw, 59, 9, "#f6f8f6", "#e7ece8");
+          text("CS 204 · Data Structures · CAT 2", cx + 15, y + 177, 13, "#263f33", 700);
+          text("Lecturer: A. Mwangi · Submitted 10:42 a.m.", cx + 15, y + 197, 10, "#728078");
+          pill("Awaiting review", cx + 407, y + 168, "#fff2dc", "#98651d", 121);
+          ["Roster reconciled", "Marks within allowed range", "One missing result flagged"].forEach((item, i) => {
+            dot(cx + 20, y + 244 + i * 31, i === 2 ? "#d39a34" : "#32805b", 5);
+            text(item, cx + 35, y + 248 + i * 31, 12, "#3b5246");
+          });
+          roundRect(cx + 10, y + 344, 172, 38, 8, "#174b3a");
+          text("Approve for exam office", cx + 24, y + 368, 11, "#ffffff", 700);
+          roundRect(cx + 195, y + 344, 122, 38, 8, "#f5f7f5", "#dce4dd");
+          text("Request changes", cx + 209, y + 368, 11, "#435b4c", 700);
+          text("Decision recorded with reviewer and time", cx + 10, y + 415, 11, "#66776e");
+          return;
+        }
+
+        if (view === "exam" || view === "publish") {
+          const labels = ["Lecturer submits", "Department review", "Exam office", "Release approval", "Portal import"];
+          labels.forEach((item, i) => {
+            const yy = y + 161 + i * 49;
+            const reached = view === "publish" ? i < 5 : i < 3;
+            const active = view === "publish" ? i === 4 : i === 2;
+            roundRect(cx + 7, yy, 36, 36, 18, reached ? (active ? "#e4bf62" : "#2c7556") : "#edf1ed");
+            text(reached ? (active ? "5" : "✓") : String(i + 1), cx + 18, yy + 24, 14, reached ? "#ffffff" : "#839087", 800);
+            if (i < labels.length - 1) line(cx + 25, yy + 36, cx + 25, yy + 49, reached ? "#72a086" : "#e1e7e2", 2);
+            text(item, cx + 59, yy + 16, 12, "#30483b", active ? 800 : 600);
+            text(i === 3 ? "Policy: SENATE · Approval recorded" : i === 4 && view === "publish" ? "Import recorded · Marks now visible" : i === 2 ? "Owner: Exam office · Processing" : "Completed · Actor and timestamp saved", cx + 59, yy + 32, 10, "#738078");
+            if (active) pill(view === "publish" ? "Published" : "In progress", cx + 417, yy + 5, view === "publish" ? "#e7f3e9" : "#fff2dc", view === "publish" ? "#28633c" : "#98651d", view === "publish" ? 85 : 96);
+          });
+          return;
+        }
+
+        if (view === "student") {
+          roundRect(cx, y + 151, cw, 62, 9, "#eaf3ed");
+          text("SEMESTER PROGRESS", cx + 15, y + 175, 9, "#567161", 800);
+          text("3 of 4 components published", cx + 15, y + 197, 14, "#1c4d39", 800);
+          roundRect(cx + 15, y + 205, 476, 5, 3, "#d5e1d8");
+          roundRect(cx + 15, y + 205, 357, 5, 3, "#387858");
+          text("MY ASSESSMENTS", cx + 5, y + 246, 10, "#68786f", 800);
+          [["CAT 1", "72 / 100", "Published"], ["CAT 2", "—", "Missing"], ["Final exam", "Pending", "Awaiting approval"]].forEach((row, i) => {
+            const yy = y + 260 + i * 43;
+            line(cx + 5, yy, cx + cw - 5, yy);
+            text(row[0], cx + 14, yy + 26, 12, "#344c3e", 700);
+            text(row[1], cx + 196, yy + 26, 12, "#53645b");
+            pill(row[2], cx + 370, yy + 10, i === 1 ? "#fff2dc" : "#e7f3e9", i === 1 ? "#98651d" : "#28633c", i === 2 ? 152 : 96);
+          });
+          roundRect(cx + 337, y + 397, 174, 36, 8, "#174b3a");
+          text("Report missing mark", cx + 354, y + 420, 11, "#ffffff", 700);
+          return;
+        }
+
+        if (view === "amend") {
+          roundRect(cx, y + 152, cw, 56, 9, "#fff5e3", "#f0e2bf");
+          text("REPORT MT-2408 · CS 204 · CAT 2", cx + 14, y + 176, 10, "#805a20", 800);
+          text("Student reports the published mark is missing", cx + 14, y + 195, 11, "#604d31");
+          text("LECTURER INVESTIGATION", cx + 7, y + 237, 10, "#68786f", 800);
+          roundRect(cx + 7, y + 250, 253, 86, 9, "#f6f8f6", "#e7ece8");
+          text("Confirmed mark", cx + 21, y + 273, 10, "#748179");
+          text("78 / 100", cx + 21, y + 303, 22, "#1b4c37", 800);
+          text("Reason: verified against script", cx + 21, y + 324, 10, "#617168");
+          roundRect(cx + 278, y + 250, 249, 86, 9, "#eef4ef", "#dfe8e0");
+          text("NEW REVISION CREATED", cx + 294, y + 274, 9, "#567262", 800);
+          text("Revision 2 · Review required", cx + 294, y + 298, 13, "#234d39", 800);
+          text("Previous record and reason preserved", cx + 294, y + 319, 10, "#63766a");
+          pill("Pending department review", cx + 7, y + 359, "#eaf1f8", "#355c7c", 176);
+          text("Student notified after approved publication", cx + 197, y + 376, 11, "#64756c");
+          return;
+        }
+
+        roundRect(cx, y + 151, cw, 116, 10, "#f6f8f6", "#e7ece8");
+        text("INTEGRITY CHECK", cx + 15, y + 176, 10, "#63756a", 800);
+        text("Revision 2 · Commitment verified", cx + 15, y + 205, 17, "#1d4b37", 800);
+        pill("History saved", cx + 403, y + 169, "#e7f3e9", "#28633c", 111);
+        text("Previous revision preserved · Actor and timestamp recorded", cx + 15, y + 235, 11, "#63736a");
+        roundRect(cx, y + 284, cw, 101, 10, "#123e32");
+        text("PRIVACY BY DESIGN", cx + 16, y + 309, 10, "#e2c36d", 800);
+        text("Marks stay in the private application database.", cx + 16, y + 339, 15, "#ffffff", 700);
+        text("Optional chain: salted commitment only — never student names or marks.", cx + 16, y + 363, 10, "#c8d8cf");
+        text("Human decisions remain with authorised academic staff.", cx + 4, y + 419, 11, "#64756c");
+      }
+
+      function draw(seconds) {
+        const scene = scenes.find((item) => seconds >= item.start && seconds < item.end) || scenes[scenes.length - 1];
+        const progress = (seconds - scene.start) / (scene.end - scene.start);
+        ctx.fillStyle = "#10251f"; ctx.fillRect(0, 0, 1280, 720);
+        ctx.fillStyle = "#143329"; ctx.fillRect(0, 0, 400, 720);
+        ctx.fillStyle = "#173b2e"; ctx.beginPath(); ctx.arc(10, 695, 300, 0, Math.PI * 2); ctx.fill();
+        roundRect(68, 61, 38, 38, 10, "#e9c66e");
+        text("M", 80, 88, 25, "#123e32", 900);
+        text("MARKTRAIL", 120, 78, 13, "#ffffff", 800);
+        text("ACADEMIC RECORDS", 120, 95, 8, "#b2c7ba", 700);
+        roundRect(68, 137, 130, 25, 12, "#254a3b");
+        text(scene.label, 80, 154, 9, "#e9c66e", 800);
+        wrap(scene.title, 68, 217, 325, 42, 33, "#ffffff", 800);
+        wrap(scene.voice, 70, 318, 315, 23, 15, "#c7d7ce", 500);
+        text("ILLUSTRATIVE DEMO · FICTIONAL DATA", 70, 579, 9, "#9cb4a7", 700);
+        line(70, 613, 390, 613, "#335849");
+        text("Every step has an owner.", 70, 647, 13, "#ffffff", 700);
+        text("Every decision has a history.", 70, 670, 13, "#e9c66e", 700);
+        drawApp(scene.view, progress);
+        roundRect(440, 640, 775, 5, 3, "#315045");
+        roundRect(440, 640, 775 * (seconds / total), 5, 3, "#e3bf62");
+        text("MARKTRAIL · A CLEAR TRAIL FROM SUBMISSION TO RESOLUTION", 440, 674, 9, "#9bb2a5", 700);
+        const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const ss = String(Math.floor(seconds % 60)).padStart(2, "0");
+        clock.textContent = `${mm}:${ss} / 03:00`;
+        seek.value = String(Math.floor(seconds));
+        if (caption.dataset.scene !== String(scenes.indexOf(scene))) {
+          caption.dataset.scene = String(scenes.indexOf(scene));
+          caption.textContent = `${scene.label} — ${scene.voice}`;
+        }
+      }
+
+      function tick(now) {
+        if (!running) return;
+        if (lastTick) elapsed += (now - lastTick) / 1000;
+        lastTick = now;
+        if (elapsed >= total) {
+          elapsed = total;
+          running = false;
+          lastTick = 0;
+          playButton.textContent = "Play again";
+          status.textContent = recorder ? "Finishing video export…" : "Walkthrough complete. Restart or export the video file.";
+          if (recorder && recorder.state !== "inactive") recorder.stop();
+          draw(elapsed);
+          return;
+        }
+        draw(elapsed);
+        raf = requestAnimationFrame(tick);
+      }
+
+      function play() {
+        if (elapsed >= total) elapsed = 0;
+        if (running) {
+          running = false;
+          lastTick = 0;
+          cancelAnimationFrame(raf);
+          playButton.textContent = "Resume walkthrough";
+          if (recorder && recorder.state === "recording") recorder.pause();
+          return;
+        }
+        running = true;
+        lastTick = 0;
+        playButton.textContent = "Pause walkthrough";
+        if (recorder && recorder.state === "paused") recorder.resume();
+        raf = requestAnimationFrame(tick);
+      }
+
+      playButton.addEventListener("click", play);
+      restartButton.addEventListener("click", () => {
+        if (recorder && recorder.state !== "inactive") recorder.stop();
+        recorder = null;
+        chunks = [];
+        running = false;
+        lastTick = 0;
+        elapsed = 0;
+        cancelAnimationFrame(raf);
+        playButton.textContent = "Play walkthrough";
+        status.textContent = "Silent, captioned demo. Click Play to preview, or Export to record the full walkthrough as a video file.";
+        draw(0);
+      });
+      seek.addEventListener("input", () => {
+        elapsed = Number(seek.value);
+        draw(elapsed);
+      });
+      recordButton.addEventListener("click", () => {
+        if (recorder && recorder.state !== "inactive") {
+          status.textContent = "A video export is already in progress. Keep this tab open until it finishes.";
+          return;
+        }
+        if (!("MediaRecorder" in window) || !canvas.captureStream) {
+          status.textContent = "Video export is not supported in this browser. You can still play the walkthrough full-screen.";
+          return;
+        }
+        running = false;
+        lastTick = 0;
+        cancelAnimationFrame(raf);
+        playButton.textContent = "Play walkthrough";
+        elapsed = 0;
+        draw(0);
+        chunks = [];
+        const stream = canvas.captureStream(30);
+        const preferred = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+        const mimeType = preferred.find((type) => MediaRecorder.isTypeSupported(type));
+        try {
+          recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+        } catch (error) {
+          status.textContent = `Could not start video export: ${error.message}`;
+          return;
+        }
+        recorder.ondataavailable = (event) => {
+          if (event.data.size) chunks.push(event.data);
+        };
+        recorder.onerror = (event) => {
+          status.textContent = `Video export failed: ${event.error?.message || "recording error"}`;
+        };
+        recorder.onstop = () => {
+          stream.getTracks().forEach((track) => track.stop());
+          if (!chunks.length) {
+            status.textContent = "Video export finished without data. Please try a current version of Chrome or Edge.";
+            return;
+          }
+          const blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "MarkTrail-3-minute-demo.webm";
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 60_000);
+          status.textContent = `Video ready (${(blob.size / (1024 * 1024)).toFixed(1)} MB). Check your browser's Downloads folder.`;
+          recordButton.textContent = "Export again";
+        };
+        recorder.start(1000);
+        status.textContent = "Recording the complete 3-minute walkthrough. Keep this tab open; the video downloads when it finishes.";
+        play();
+      });
+
+      draw(0);
+    })();
+  </script>
+</body>
+</html>
